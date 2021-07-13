@@ -14,7 +14,7 @@ Aplikáciou tretej strany (ďalej aj ako “*Nadradená aplikácia*”) sa rozum
 
 Predpokladá sa, že aplikácia tretej strany je realizovaná predovšetkým formou cloudovej aplikácie, ktorá je schopná cez webové rozhranie komunikovať s inými cloudovými službami.
 
-Naopak, komunikácia s hardvérovými zariadeniami, lokálne používanými aplikáciami alebo službami nasadenými u koncového používateľa môže byť značne limitovaná.
+Naopak, komunikácia s hardvérovými zariadeniami, lokálne používanými aplikáciami alebo službami nasadenými u koncového používateľa môže byť pre aplikáciu tretej strany značne limitovaná.
 
 ## Koncový používateľ (Obchodník)
 
@@ -34,7 +34,7 @@ Pod pojmom eKasa could (ďalej aj ako “*cloudové riešenie pre systém eKasa*
 
 Softvérové riešenie, ktoré je nasadené na predajnom mieste koncového používateľa, ktoré komunikuje výhradne so systémom eKasa cloud a s hardvérovým vybavením nasadeným na predajnom mieste.
 
-Medzi cieľovým zariadením a aplikáciou tretej strany sa neuvažuje žiadne priame spojenie.
+Medzi cieľovým zariadením a aplikáciou tretej strany sa nevyžaduje v kontexte tejto dokumentácie žiadne priame spojenie.
 
 ## Integrácia
 

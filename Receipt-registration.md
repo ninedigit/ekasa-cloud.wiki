@@ -1,5 +1,14 @@
 # Registrácia dokladu
 
+1. [Čo znamená *Registrácia dokladu*?](#Čo-znamená-registrácia-dokladu)
+    1. [Ako registrovať doklad?](#ako-registrovať-doklad)
+1. [Fázy registrácie dokladu](#fázy-registrácie-dokladu)
+1. [Prerušenie registrácie dokladu](#prerušenie-procesu-registrácie-dokladu)
+    1. [Ako prerušiť registráciu dokladu?](#ako-prerušiť-proces-registrácie-dokladu)
+1. [Opakovanie procesu registrácie dokladu](#opakovanie-procesu-registrácie-dokladu)
+    1. [Kedy má aplikácia tretej strany opakovať proes registrácie dokladu?](#kedy-má-aplikácia-tretej-strany-opakovať-proes-registrácie-dokladu)
+    1. [Ako zopakovať proces registrácie dokladu?](#ako-zopakovať-proces-registrácie-dokladu)
+
 ## Čo znamená *Registrácia dokladu*?
 
 Pod pojmom registrácia dokladu sa rozumie proces, kedy *Aplikácia tretej strany* odošle do systému *eKasa Cloud* informácie o doklade s cieľom vyhotoviť pokladničný doklad.
@@ -16,7 +25,7 @@ Systém eKasa cloud spoločne s koncovým zariadením takúto požiadavku spracu
   - elektronický doklad vo forme e-mailu
 - systém eKasa Cloud vráti aplikácii tretej strany všetky relevantné informácie súvisiace s výsledkom registrácie dokladu.
 
-## Ako registrovať doklad
+### Ako registrovať doklad?
 
 Volaním metódy `registerReceipt`, ktorá je k dispozícii v klientskej knižnici.
 
@@ -32,29 +41,29 @@ Následnosť a vzájomný vzťah týchto stavov ilustruje stavový diagram zobra
 
 | Označenie | Popis |
 | --------- | ----- |
-| `Created` | Požiadavka na zaevidovanie dokladu alebo polohy bola vytvorená na základe žiadosti aplikácie tretej strany. |
-| `Notified` | Koncové zariadenie bolo upovedomené o novej požiadavke na zaevidovanie dokladu alebo polohy. Prípadné prijatie alebo zamietnutie ďalšieho spracovania tejto požiadavky zo strany koncového zariadenia ešte nie je známe. |
-| `Expired` | Spracovanie požiadavky na zaevidovanie dokladu alebo polohy bolo zrušené z dôvodu vypršania časového limitu. Koncové zariadenie sa nepodarilo kontaktovať v stanovenom časovom limite. Akciu je možné zo strany aplikácie tretj strany zopakovať opakovaným vyvolaním požiadavky na registráciu dokladu. |
-| `Accepted` | Požiadavka na zaevidovanie dokladu alebo polohy bola prijatá koncovým zariadením. Koncové zariadenie eviduje požiadavku a bude ju ďalej spracovávať. Týmto stavom zaniká možnosť prípadného zrušenia registrácie dokladu zo strany nadradenej aplikácie. |
-| `Canceled` | Spracovanie požiadavky bolo zrušené aplikáciou tretej strany. Proces registrácie dokladu sa pred zrušením nachádzal v stave `CREATED` alebo `EXPIRED`. |
-| `TimedOut` | Požiadavka na zaevidovanie dokladu alebo polohy vypršala. Koncové zariadenie túto požiadavku nestihlo vybaviť v deklarovanom alebo určenom časovom intervale. Akciu je možné zo strany aplikácie tretj strany zopakovať opakovaným vyvolaním požiadavky na registráciu dokladu. |
-| `Rejected` | Požiadavka na zaevidovanie dokladu alebo polohy bolo zamietnutá koncovým zariadením. Pravdepodobne neboli splnené niektoré náležitosti dokladu. Požiadavka obsahuje nesprávne údaje a opakované vyvolanie požiadavky na registráciu dokladu sa odporúča iba po zmene zasielaných údajov. |
-| `Processed` | Požiadavka na zaevidovanie dokladu alebo polohy bola úspešne vybavená a doklad bol vyhotovený v online režime. |
-| `ProcessedOffline` | Požiadavka na zaevidovanie dokladu alebo polohy bola vybavená a doklad bol vytlačený v off-line režime. |
-| `ProcessFailed` | Požiadavka na zaevidovanie dokladu alebo polohy zlyhala z dôvodov na strane koncového zariadenia. |
+| `Created` | Požiadavka na zaevidovanie dokladu bola vytvorená na základe žiadosti *aplikácie tretej strany*. |
+| `Notified` | Koncové zariadenie bolo upovedomené o novej požiadavke na zaevidovanie dokladu. Prípadné prijatie alebo zamietnutie ďalšieho spracovania tejto požiadavky zo strany koncového zariadenia ešte nie je známe. |
+| `Expired` | Spracovanie požiadavky na zaevidovanie dokladu bolo zrušené z dôvodu vypršania časového limitu, pretože *koncovému zariadeniu* sa nepodarilo podať požiadavku na registráciu dokladu v stanovenom časovom limite. Akciu je možné zo strany *aplikácie tretej strany* zopakovať opakovaným vyvolaním požiadavky na registráciu dokladu. |
+| `Accepted` | Požiadavka na zaevidovanie dokladu bola prijatá *koncovým zariadením*. *Koncové zariadenie* eviduje požiadavku a bude ju ďalej spracovávať. Týmto stavom zaniká možnosť prípadného zrušenia registrácie dokladu zo strany *aplikácie tretej strany*. |
+| `Canceled` | Spracovanie požiadavky bolo zrušené *aplikáciou tretej strany*. Proces registrácie dokladu sa pred zrušením nachádzal v stave `CREATED` alebo `EXPIRED`. |
+| `TimedOut` | Požiadavka na zaevidovanie dokladu vypršala. *Koncové zariadenie* túto požiadavku nestihlo vybaviť v určenom časovom intervale. Akciu je možné zo strany *aplikácie tretej strany* zopakovať opakovaným vyvolaním požiadavky na registráciu dokladu. |
+| `Rejected` | Požiadavka na zaevidovanie dokladu bolo zamietnutá *koncovým zariadením*. Pravdepodobne neboli splnené niektoré náležitosti dokladu. Požiadavka obsahuje nesprávne údaje a opakované vyvolanie požiadavky na registráciu dokladu sa odporúča iba po zmene/oprave zasielaných údajov. |
+| `Processed` | Požiadavka na zaevidovanie dokladu bola úspešne vybavená a doklad bol vyhotovený v online režime. |
+| `ProcessedOffline` | Požiadavka na zaevidovanie dokladu bola vybavená a doklad bol vytlačený v off-line režime, nakoľko *koncové zariadenie* nemalo v čase vyhotovenia dokladu sieťové spojenie so serverom finančnej správy. |
+| `ProcessFailed` | Požiadavka na zaevidovanie dokladu zlyhala z dôvodov na strane *koncového zariadenia*. |
 | `Failed` | Stav, ktorý popisuje akékoľvek iné zlyhanie v procese vybavenia požiadavky. |
 
-V stavovom diagrame zobrazenom vyššie nie je uvedený stav `FAILED`. Ide o špeciálny stav, ktorý môže nastať pri chybovej udalosti predovšetkým na strane eKasa Cloud serveru.
+V stavovom diagrame zobrazenom vyššie nie je uvedený stav `Failed`. Ide o špeciálny stav, ktorý môže nastať pri chybovej udalosti predovšetkým na strane *eKasa Cloud serveru*.
 
-## Prerušenie procesu registrácie dokladu
+## Prerušenie registrácie dokladu
 
-Ak vznikne situácia, kedy po vyvolaní požiadavky na zaregistrovanie dokladu viac nie je žiadúce, aby sa doklad vyhotovil, aplikácia tretej strany môže spracovanie požiadavky dodatočne zrušiť.
+Ak vznikne situácia, kedy po vyvolaní požiadavky na zaregistrovanie dokladu viac nie je žiadúce, aby sa doklad vyhotovil, *aplikácia tretej strany* môže spracovanie požiadavky dodatočne zrušiť.
 
-Prerušenie procesu registrácie dokladu je však možné iba v prípade, ak registrácia dokladu je v stave `CREATED` alebo `EXPIRED`.
+Prerušenie procesu registrácie dokladu je však možné iba v prípade, ak registrácia dokladu je v stave `Created` alebo `Expired`.
 
-Ak je registrácia dokladu v pokročilejšej fáze (označenej stavmi `NOTIFIED`, `REJECTED`, `ACCEPTED`, a inými) pokus o zrušenie požiadavky skončí neúspešne, teda zamietavým stanoviskom zo strany eKasa Cloud servera.
+Ak je registrácia dokladu v pokročilejšej fáze (označenej stavmi `Notified`, `Rejected`, `Accepted`, a inými) pokus o zrušenie požiadavky skončí neúspešne, teda zamietavým stanoviskom zo strany *eKasa Cloud servera*.
 
-### Ako prerušiť proces registrácie dokladu?
+### Ako prerušiť registráciu dokladu?
 
 Zrušenie sa vykonáva pomocou volania metódy `cancelReceipt`, ktorá je k dispozícii v klientskej knižnici.
 
@@ -64,15 +73,15 @@ Pre viac informácii prosím pozrite dokumentáciu ku konkrétnej klientskej kni
 
 ### Kedy má aplikácia tretej strany opakovať proes registrácie dokladu?
 
-Ak počas procesu registrácie dokladu nastane niektorá zo situácii, kedy môže opakovanie procesu registrácie dokladu viesť k úspešnému vyhotoveniu dokladu, je vhodné, aby nadradená aplikácia zareagovala vyvolaním opakovanej registrácie dokladu.
+Ak počas procesu registrácie dokladu nastane niektorá zo situácii, kedy môže opakovanie procesu registrácie dokladu viesť k úspešnému vyhotoveniu dokladu, je vhodné, aby *aplikácia tretej strany* zareagovala vyvolaním opakovanej registrácie dokladu.
 
 #### Koncové zariadenie nie je dostupné
 
 Ak koncové zariadenie v stanovenom časovom úseku nedokáže prebrať požiadavku z *eKasa Cloud serveru*, proces registrácie dokladu skončí v stave `Expired`.
 
-Nakoľko stanovený časový úsek uplynul, systém eKasa cloud nebude viac iniciovať kroky na vybavenie požiadavky.
+Nakoľko stanovený časový úsek uplynul, *systém eKasa Cloud* nebude viac iniciovať kroky na vybavenie požiadavky.
 
-Za predpokladu, že výpadok spojenia medzi *koncovým zariadením* a *serverom eKasa Cloud* je krátkodobý jav a aplikácia tretej strany trvá na vyhotovení dokladu, je vhodné proces regustrácie dokladu zopakovať iniciovaním novej požiadavky *aplikáciou tretej strany*.
+Za predpokladu, že výpadok spojenia medzi *koncovým zariadením* a *serverom eKasa Cloud* je krátkodobý jav a *aplikácia tretej strany* trvá na vyhotovení dokladu, je vhodné proces regustrácie dokladu zopakovať iniciovaním novej požiadavky *aplikáciou tretej strany*.
 
 #### Prerušené spojenie s aplikáciou tretej strany
 
@@ -86,6 +95,6 @@ V prípade, že medzičasom (medzi prvou požiadavkou a opakovanou požiadavkou)
 
 ### Ako zopakovať proces registrácie dokladu?
 
-Volaním rovnakej metódy, ako pri pôvodnej registrácii dokladu (metóda `registerReceipt`, ktorá je k dispozícii v klientskej knižnici).
+Volaním rovnakej metódy s rovnakými parametrami, ako pri pôvodnej registrácii dokladu (metóda `registerReceipt`, ktorá je k dispozícii v klientskej knižnici).
 
-Opakovaná požiadavka by mala obsahovať rovnaký unikátny identifikátor, generovaný aplikáciou tretej strany, ako pôvodná (prvá) požiadavka.
+Opakovaná požiadavka by mala obsahovať identický doklad, ako doklad v pôvodnej (prvej) požiadavke.
