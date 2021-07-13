@@ -22,7 +22,7 @@ Softvér komunikujúci s eKasa systémom finančnej správy musí byť certifiko
 
 ## Ako to funguje?
 
-[[images/ekasa-cloud-scheme.svg]]
+![ekasa cloud scheme](./images/ekasa-cloud-scheme.svg)
 
 - Aplikácia tretej strany (*Vaša aplikácia*) vyvolá príkaz na vystavenie eKasa dokladu prostredníctvom knižnice dodanej výrobcom Nine Digit, s.r.o.
 - Knižnica zašle príkaz na vystavenie dokladu do systému eKasa Cloud
