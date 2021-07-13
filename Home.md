@@ -16,9 +16,12 @@ eKasa Cloud spája aplikáciu tretej strany s eKasa zariadením za účelom vyst
 
 Z pohľadu legislatívy je vystavenie eKasa dokladu pomerne komplikovanou záležitosťou. Najmä v porovnaní s českou obdobou eKasa, nazývanou EET.
 
-Medzi významné rozdiely systému eKasa oproti systému EET patrí najmä potreba použitia špecializovaného hardvérového zariadenia, označovaného ako chránené dátové úložisko (ďalej ako “CHDÚ”), ktoré musí byť spolu s tlačiarňou fyzicky prítomné na predajnom mieste obchodníka.
+- Medzi významné rozdiely systému eKasa oproti systému EET patrí najmä potreba použitia špecializovaného hardvérového zariadenia, označovaného ako chránené dátové úložisko (označkované aj ako “CHDÚ”), ktoré musí byť spolu s tlačiarňou fyzicky prítomné na predajnom mieste obchodníka.
+- Softvér komunikujúci s eKasa systémom finančnej správy musí byť certifikovaný certifikačnou autoritou (finančné riaditeľstvo Slovenskej Republiky) ako celok pozostávajúci zo softvérovej časti (označovanej aj ako “PPEKK”), a hardvérovej časti, pozostávajúcej minimálne z CHDÚ zariadenia.
 
-Softvér komunikujúci s eKasa systémom finančnej správy musí byť certifikovaný certifikačnou autoritou (finančné riaditeľstvo Slovenskej Republiky) ako celok pozostávajúci zo softvérovej časti, označovanej aj ako PPEKK, a hardvérovej časti, pozostávajúcej minimálne z CHDÚ zariadenia.
+Práve tieto legislatívne podmienky sťažujú vystavenie eKasa dokladu z cloudovej aplikácie.
+
+Všetky uvedené prekážky dokážete elegantne vyriešiť použitím systému eKasa Cloud.
 
 ## Ako to funguje?
 
