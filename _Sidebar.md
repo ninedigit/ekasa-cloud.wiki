@@ -1,0 +1,2 @@
+- [Úvod](home)
+- [Definície pojmov](glossary)
