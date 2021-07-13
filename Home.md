@@ -6,7 +6,7 @@
 
 ## Čo je eKasa Cloud?
 
-eKasa Cloud je cloudová služba, vyvíjaná spoločnosťou Nine Digit, s.r.o., ktorá umožňuje aplikáciám tretích strán komunikovať s eKasa systémom finančnej správy.
+eKasa Cloud je cloudová služba, vyvíjaná spoločnosťou [Nine Digit, s.r.o.](https://ninedigit.sk), ktorá umožňuje aplikáciám tretích strán komunikovať s eKasa systémom finančnej správy.
 
 ## Načo slúži eKasa cloud?
 
@@ -24,10 +24,12 @@ Softvér komunikujúci s eKasa systémom finančnej správy musí byť certifiko
 
 [[images/ekasa-cloud-scheme.svg]]
 
-- *Aplikácia tretej strany* vyvolá príkaz na vystavenie eKasa dokladu prostredníctvom knižnice dodanej výrobcom Nine Digit, s.r.o.
+- Aplikácia tretej strany (*Vaša aplikácia*) vyvolá príkaz na vystavenie eKasa dokladu prostredníctvom knižnice dodanej výrobcom Nine Digit, s.r.o.
 - Knižnica zašle príkaz na vystavenie dokladu do systému eKasa Cloud
 - eKasa Cloud sa spojí s eKasa zariadením, ktoré je prítomné na predajnom mieste podnikateľa
 - eKasa zariadenie vytvorí pokladničný doklad a zašle naspäť všetky dôležité informácie o výsledku transakcie
-- eKasa Cloud vráti aplikácii tretej strany informácie o výsledku transakcie
+- eKasa Cloud vráti aplikácii tretej strany (*Vaša aplikácia*) informácie o výsledku transakcie
 
-Týmto sa celý proces vyhotovenia eKasa dokladu z pohľadu *aplikácie tretej strany* zjednodušuje na jediné volanie funkcie v knižnici. O všetko ostatné - od registrácie dokladu na finančnej správe až po samotnú tlač dokladu - sa postará system eKasa cloud.
+Týmto sa z pohľadu Vašej aplikácie **celý proces vyhotovenia eKasa dokladu zjednoduší na jediné volanie funkcie kničnice**.
+
+O všetko ostatné - od registrácie dokladu na finančnej správe až po samotnú tlač dokladu - sa postará system eKasa cloud.
