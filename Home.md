@@ -1,8 +1,9 @@
 # eKasa Cloud
 
-1. [Čo je eKasa Cloud?](#co-je-ekasa-cloud)
-1. [Načo slúži eKasa Cloud?](#naco-sluz-ekasa-cloud)
-1. [Aký problém eKasa Cloud rieši?](#aky-problem-ekasa-cloud-riesi)
+1. [Čo je eKasa Cloud?](#Čo-je-ekasa-cloud)
+1. [Načo slúži eKasa Cloud?](#načo-slúži-ekasa-cloud)
+1. [Aký problém eKasa Cloud rieši?](#aký-problém-ekasa-cloud-rieši)
+1. [Ako to funguje?](#ako-to-funguje)
 
 ## Čo je eKasa Cloud?
 
@@ -18,6 +19,7 @@ Z pohľadu legislatívy je vystavenie eKasa dokladu pomerne komplikovanou zále�
 
 - Medzi významné rozdiely systému eKasa oproti systému EET patrí najmä potreba použitia špecializovaného hardvérového zariadenia, označovaného ako chránené dátové úložisko (označkované aj ako “CHDÚ”), ktoré musí byť spolu s tlačiarňou fyzicky prítomné na predajnom mieste obchodníka.
 - Softvér komunikujúci s eKasa systémom finančnej správy musí byť certifikovaný certifikačnou autoritou (finančné riaditeľstvo Slovenskej Republiky) ako celok pozostávajúci zo softvérovej časti (označovanej aj ako “PPEKK”), a hardvérovej časti, pozostávajúcej minimálne z CHDÚ zariadenia.
+- Tlač dokladu je vykonávaná certifikovaným softvérom. Aplikácia tretej strany teda nekomponuje tlačový (alebo elektronický) výstup reprezentujúci pokladničný doklad vo vlastnej réžii, ale dopyt na jeho vytlačenie posiela do certifikovanej aplikácie.
 
 Práve tieto legislatívne podmienky sťažujú vystavenie eKasa dokladu z cloudovej aplikácie.
 
@@ -33,6 +35,6 @@ Všetky uvedené prekážky dokážete elegantne vyriešiť použitím systému 
 - eKasa zariadenie vytvorí pokladničný doklad a zašle naspäť všetky dôležité informácie o výsledku transakcie
 - eKasa Cloud vráti aplikácii tretej strany (*Vaša aplikácia*) informácie o výsledku transakcie
 
-Týmto sa z pohľadu Vašej aplikácie **celý proces vyhotovenia eKasa dokladu zjednoduší na jediné volanie funkcie kničnice**.
+Týmto sa z pohľadu Vašej aplikácie **celý proces vyhotovenia eKasa dokladu zjednoduší na jediné volanie funkcie dodanej knižnice**.
 
 O všetko ostatné - od registrácie dokladu na finančnej správe až po samotnú tlač dokladu - sa postará system eKasa cloud.
