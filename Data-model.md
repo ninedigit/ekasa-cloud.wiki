@@ -65,6 +65,7 @@ Systém *eKasa Cloud* rozlišuje nasledovné typy dokladov:
 | `paragonNumber` | Poradové číslo paragónu | `number` |
 | `invoiceNumber` | Číslo faktúry | `string` |
 | `amount` | Celková suma dokladu | `number` | Vyjadrená s DPH. Vlastnosť je možné uviesť iba pri dokladoch typu faktúra (`invoice`), vklad (`deposit`) alebo výber (`withdraw`). |
+| `roundingAmount` | Výška zaokrúhlenia | `number` | Povolený rozsah od `-0.04` do `0.04`. Vlastnosť nie je možné pri dokladoch typu vklad (`deposit`) a výber (`withdraw`). |
 | `items` | Položky dokladu | `receiptItem[]` | Zoznam položiek dokladu. Vlastnosť je možné uviesť iba pri dokladoch typu pokladničný doklad (`cashRegister`), neplatný doklad (`invalid`) alebo paragón (`paragon`). |
 | `payments` | Platby dokladu | `receiptPayment[]` | Nepovinný zoznam platieb dokladu, ktorými kupujúci uhradil doklad. <br /><br /> **Poznámka**: Ide o nepovinné pole dokladu, ktoré *aplikácia tretej strany* nemusí vypĺňať - na servery finančnej správy nie sú odoslané. V prípade, ak ale *aplikácia tretej strany* platby uvedie, je potrebné, aby sa ich celková suma rovnala, alebo prevyšovala celkovú sumu dokladu, ktorá je daná súčtom cien položiek dokladu (`item.price`). <br /><br /> **Poznámka 2**: Počet platieb nachádzajúcich sa v zozname platieb dokladu je limitovaný na `50`. |
 
@@ -91,6 +92,7 @@ Význam symbolov použitých v tabuľke:
 | `paragonNumber`    |                |           | R         |           | R                |           |            |
 | `invoiceNumber`    |                |           |           | R         | R                |           |            |
 | `amount`           |                |           |           | R         | R                | R         | R          |
+| `roundingAmount`   | O              | O         | O         | O         | O                |           |            |
 | `items`            | R              | R         | R         |           |                  |           |            |
 | `payments`         | O              | O         | O         |           |                  |           |            |
 
