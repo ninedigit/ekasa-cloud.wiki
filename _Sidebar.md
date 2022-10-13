@@ -7,3 +7,7 @@ Obsah
 - [Oprava dokladu](receipt-correction)
 - [Zľavy](receipt-discount)
 - [Poukazy](vouchers)
+- [Vlastné texty na doklade](receipt-texts)
+- [Formátovanie textu](token-syntax)
+- [Overenie dokladu](receipt-verification)
+- [Zaokrúhľovanie](receipt-rounding)
