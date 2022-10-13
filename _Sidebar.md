@@ -6,3 +6,4 @@ Obsah
 - [Dátový model](data-model)
 - [Oprava dokladu](receipt-correction)
 - [Zľavy](receipt-discount)
+- [Poukazy](vouchers)

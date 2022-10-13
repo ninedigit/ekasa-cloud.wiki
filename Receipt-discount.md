@@ -1,7 +1,7 @@
 # Zľavy
 
-1. [Zľava na doklade](#zľava-na-doklade)
 1. [Zľava na položku dokladu](#zľava-na-položku-dokladu)
+1. [Zľava na celý doklad](#zľava-na-celý-doklad)
 
 ----
 
@@ -11,7 +11,7 @@ Pri komponovaní položky zľavy je potrebné zabezpečiť, aby celková suma zl
 
 Ak by doklad pozostával z troch položiek v rôznych sadzbách DPH, pričom každá má hodnotou 1 euro, na doklad je možné aplikovať iba zľavu vo výške 1 euro za každú sadzbu DPH. Ak toto pravidlo nebude dodržané, zo systému je vrátená chybová hláška so znením *Doklad je nevalídny: 'Suma zliav nesmie presiahnúť sumu ostatných evidovaných položiek dokladu v rovnakej sadzbe DPH.'*.
 
-## Zľava na položku účtu
+## Zľava na položku dokladu
 
 Ak je na položku dokladu aplikovaná zľava, je potrebné ju v zozname položiek evidovať ako ďalšiu položku, ktorá:
 
