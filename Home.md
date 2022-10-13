@@ -5,6 +5,8 @@
 1. [Aký problém eKasa Cloud rieši?](#aký-problém-ekasa-cloud-rieši)
 1. [Ako to funguje?](#ako-to-funguje)
 
+----
+
 ## Čo je eKasa Cloud?
 
 eKasa Cloud je cloudová služba, vyvíjaná spoločnosťou [Nine Digit, s.r.o.](https://ninedigit.sk), ktorá umožňuje aplikáciám tretích strán komunikovať s eKasa systémom finančnej správy.

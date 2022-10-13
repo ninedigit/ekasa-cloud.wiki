@@ -9,6 +9,8 @@
     1. [Kedy má aplikácia tretej strany opakovať proces registrácie dokladu?](#kedy-má-aplikácia-tretej-strany-opakovať-proces-registrácie-dokladu)
     1. [Ako zopakovať proces registrácie dokladu?](#ako-zopakovať-proces-registrácie-dokladu)
 
+----
+
 ## Čo znamená *Registrácia dokladu*?
 
 Pod pojmom registrácia dokladu sa rozumie proces, kedy *Aplikácia tretej strany* odošle do systému *eKasa Cloud* informácie o doklade s cieľom vyhotoviť pokladničný doklad.

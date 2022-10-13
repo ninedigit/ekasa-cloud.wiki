@@ -17,6 +17,8 @@
     1. [Elektronický doklad - E-mail](#elektronický-doklad---e-mail)
 1. [Výsledok registrácie dokladu](#výsledok-registrácie-dokladu)
 
+----
+
 ## Požiadavka na registráciu dokladu
 
 Dátový model obsahuje 3 vlastnosti:

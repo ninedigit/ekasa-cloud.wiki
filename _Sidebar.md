@@ -5,3 +5,4 @@ Obsah
 - [Registrácia dokladu](receipt-registration)
 - [Dátový model](data-model)
 - [Oprava dokladu](receipt-correction)
+- [Zľavy](receipt-discount)
