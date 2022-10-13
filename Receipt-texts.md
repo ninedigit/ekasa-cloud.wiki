@@ -7,7 +7,7 @@ Doklad obsahuje dodatočné vlastnosti pre vloženie dodatočných textov na dok
 | `headerText` | Text tlačený hneď za identifikačnými údajmi | V prípade použitia tokenov nie je aplikovaný `pageBreak` token |
 | `footerText` | Text tlačený na konci dokladu, za QR kódom | |
 
-Obe vlastnosti podporujú použitie tzv. `token`-ov pre formátovanie, tlač QR kódov a čiarových kódov. Viac nájdete v článku [Formátovanie textu](./Token-syntax.md).
+Obe vlastnosti podporujú použitie tzv. `token`-ov pre formátovanie, tlač QR kódov a čiarových kódov. Viac nájdete v článku [Formátovanie textu](./token-syntax).
 
 Príklad:
 

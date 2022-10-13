@@ -23,7 +23,7 @@ Takýto blok ďalej označujeme ako `token`.
 
 ## Zoznam podporovaných tokenov
 
-| Identifikátor | Názov | Popis |
+| Identifikátor | Význam | Popis |
 |----|----|----|
 | `text` | Formátovanie textu | Umožňuje formátovač text a horizontálne ho zarovnávať |
 | `barcode` | čiarový kód | Nie je podporované v PDF tlačiarni. |
