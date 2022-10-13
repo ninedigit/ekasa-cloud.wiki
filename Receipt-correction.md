@@ -153,15 +153,15 @@ V prípade, ak je potrebné vratiť zaevodovanú hotovostnú úhradu faktúry, k
 
 #### Doklad hotovostnej úhrady faktúry:
 
-| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` | `items` | `payments` |
-| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- | ------- | ---------- |
-| `invoice` | 88812345678900001 | | | | | | | FA-0001 | 189.90 | | |
+| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` |
+| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- |
+| `invoice` | 88812345678900001 | | | | | | | FA-0001 | 189.90 |
 
 #### Doklad vrátenia hotovostnej úhrady faktúry:
 
-| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` | `items` | `payments` |
-| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- | ------- | ---------- |
-| `cash_register` | 88812345678900001 | | | | | | | | | | |
+| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` |
+| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- |
+| `cash_register` | 88812345678900001 | | | | | | | | |
 
 Položky:
 
@@ -181,6 +181,6 @@ V prípade, ak je potrebné dobropisovať faktúru, ktorá nebola uhradená pros
 
 ### Príklad dobropisovania faktúry zápornou úhradou
 
-| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` | `items` | `payments` |
-| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- | ------- | ---------- |
-| `invoice` | 88812345678900001 | | | | | | | FA-0001 | -189.90 | | |
+| `receiptType` | `cashRegisterCode` | `externalId` | `headerText` | `footerText` | `customer` | `issueDate` | `paragonNumber` | `invoiceNumber` | `amount` | `roundingAmount` |
+| ------------- | ------------------ | ------------ | ------------ | ------------ | ---------- | ----------- | --------------- | --------------- | -------- | ---------------- |
+| `invoice` | 88812345678900001 | | | | | | | FA-0001 | -189.90 |
