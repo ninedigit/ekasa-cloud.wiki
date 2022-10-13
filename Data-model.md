@@ -338,7 +338,7 @@ Oprava dokladu môže mať rôzne príčiny a preto aj registrácia takejto oper
 Táto sekcia popisuje viaceré situácie, ktoré v súvislosti s opravami dokladov môžu nastať:
 
 | Situácia | Riešenie |
-|-----|-----|
+| -------- | -------- |
 | Obsluha pokladnice vykonala omyl | Storno dokladu |
 | Zákazník vracia tovar zakúpený tovar | Vrátenie dokladu |
 | Zakazník uhradil faktúru v hotovosti a následne túto úhradu potrebujeme vrátiť | Vrátenie úrady faktúry |
@@ -352,35 +352,33 @@ Ak je potreba opraviť už vyhotovený doklad (storno dokladu, vrátenie tovaru 
 - typ položky dokladu sa z pôvodného typu mení na typ `correction`.
 - v každej položke je treba uviesť v poli `referenceReceiptId` unikátny identifikátor (alebo `OKP`) pôvodného dokladu.
 
-#### Príklad Storno dokladu
+Príklad: 
 
-##### Pôvodný doklad
+Pôvodný doklad:
 
-Položky:
+> Položky:
+> | `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
+> | ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
+> | `positive` | 3.98 | 1.99 | Coca Cola | 2 | 20 | | | | |  | 
+> | `discount` | -1 | -1 | Vernostná zľava | 1 | 20 | | | | |  | 
+> 
+> Platby:
+> 
+> | `amount` | `name` |
+> | -------- | ------ |
+> | Hotovosť | 2.98 |
 
-| `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
-| ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
-| `positive` | 3.98 | 1.99 | Coca Cola | 2 | 20 | | | | |  | 
-| `discount` | -1 | -1 | Vernostná zľava | 1 | 20 | | | | |  | 
+Storno doklad:
 
-Platby:
-
-| `amount` | `name` |
-| -------- | ------ |
-| Hotovosť | 2.98 |
-
-##### Storno doklad
-
-Položky:
-
-| `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
-| ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
-| `correction` | -3.98 | -1.99 | Coca Cola | 2 | 20 | | | | O-15FED367BEDE7682064-TEST |  |
-| `correction` | 1 | 1 | Vernostná zľava | 1 | 20 | | | | |  | 
-
-Platby:
-
-| `amount` | `name` |
-| -------- | ------ |
-| Hotovosť | -2.98 |
-
+> Položky:
+> 
+> | `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
+> | ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
+> | `correction` | -3.98 | -1.99 | Coca Cola | 2 | 20 | | | | O-15FED367BEDE7682064-TEST |  |
+> | `correction` | 1 | 1 | Vernostná zľava | 1 | 20 | | | |O-15FED367BEDE7682064-TEST |  | 
+> 
+> Platby:
+> 
+> | `amount` | `name` |
+> | -------- | ------ |
+> | Hotovosť | -2.98 |
