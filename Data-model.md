@@ -293,7 +293,7 @@ Návratový objekt obsahuje tieto vlastnosti:
 | Identifikátor | Popis | Dátový typ | Poznámka |
 | ------------- | ----- | ---------- | -------- |
 | `id`          | Unikátny identifikátor generovaný *koncovým zariadením* | `string` |
-| `request`     | Objekt obsahujúci doklad z pôvodnej požiadavky | `RegistrationRequest` | Oproti dokladu z pôvodnej požiadavky tento objekt obsahuje niektoré vlastnosti doplnené *koncovým zariadením*, ktoré neboli súčasťou pôvodnej žiadosti o registráci dokladu. |
+| `request`     | Objekt obsahujúci doklad z pôvodnej požiadavky | `RegistrationRequest` | Oproti dokladu z pôvodnej požiadavky tento objekt obsahuje niektoré vlastnosti doplnené *koncovým zariadením*, ktoré neboli súčasťou pôvodnej žiadosti o registráci dokladu. Viac v tabuľke nižšie. |
 | `response`    | Objekt obsahujúci výsledok registrácie dokladu. | `RegistrationResponse` | Obsahuje vlastnosti `error`, `eKasaError` a `eKasaErrorCode`. |
 | `printer`     | Tlačové nastavenia uvedené v požiadavke na registráciu dokladu | `receiptPrinter` | Objekt obsahujúci vlastnosti `name` a `options`. |
 | `creationDate`| Dátum a čas vytvorenia požidavky na zaevidovanie dokladu. | `date` | 
@@ -307,7 +307,7 @@ Návratový objekt obsahuje tieto vlastnosti:
 | `error` | Informácie o chybe. | `registrationError` | Dostupném, ak je požiadavka v stave `Failed`.
 | `rejectionReason` | Dôvod zamietnutia spracovania požiadavky zo strany *koncového zariadenia*. | `RegistrationRejectionReason` | Hodnota je k dispozícií iba ak požiadavka je v stave `Rejected`, v opačnom prípade nadobúda hodnotu `null`. |
 
-
+### Dátový model `RegistrationRequest`
 Oproti dokladu z pôvodnej požiadavky tento objekt obsahuje niektoré vlastnosti doplnené *koncovým zariadením*, ktoré neboli súčasťou pôvodnej žiadosti o registráci dokladu. Ide o tieto vlastnosti:
 
 | Identifikátor | Popis | Dátový typ | Poznámka |
@@ -331,4 +331,56 @@ Oproti dokladu z pôvodnej požiadavky tento objekt obsahuje niektoré vlastnost
 | `receiptId` | ID dokladu priradené *koncovým zariadením* | `string` |
 | `orpProcessDate` | Dátum a čas spracovania dokladu *koncovým zariadením* | `date` |
 
-<!--  TODO: section 8.0+  --->
+## Oprava dokladu
+
+Oprava dokladu môže mať rôzne príčiny a preto aj registrácia takejto operácie v systéme eKasa sa môže líšiť.
+
+Táto sekcia popisuje viaceré situácie, ktoré v súvislosti s opravami dokladov môžu nastať:
+
+| Situácia | Riešenie |
+|-----|-----|
+| Obsluha pokladnice vykonala omyl | Storno dokladu |
+| Zákazník vracia tovar zakúpený tovar | Vrátenie dokladu |
+| Zakazník uhradil faktúru v hotovosti a následne túto úhradu potrebujeme vrátiť | Vrátenie úrady faktúry |
+| Dobropisovanie faktúry uhradenej inak, ako  v hotovosti (napr. prevodom na účet) | Dobropis faktúry |
+
+### Storno dokladu
+
+Ak je potreba opraviť už vyhotovený doklad (storno dokladu, vrátenie tovaru a podobne), je potrebné zaregistrovať nový doklad, v ktorom sa budú nachádzať tie položky dokladu, ktoré majú byť opravené, s nasledovnými rozdielmi:
+
+- jednotkové ceny a celkové ceny položiek sa násobia konštantou `-1`, aby sme docielili opačný obrat.
+- typ položky dokladu sa z pôvodného typu mení na typ `correction`.
+- v každej položke je treba uviesť v poli `referenceReceiptId` unikátny identifikátor (alebo `OKP`) pôvodného dokladu.
+
+#### Príklad Storno dokladu
+
+##### Pôvodný doklad
+
+Položky:
+
+| `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
+| ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
+| `positive` | 3.98 | 1.99 | Coca Cola | 2 | 20 | | | | |  | 
+| `discount` | -1 | -1 | Vernostná zľava | 1 | 20 | | | | |  | 
+
+Platby:
+
+| `amount` | `name` |
+| -------- | ------ |
+| Hotovosť | 2.98 |
+
+##### Storno doklad
+
+Položky:
+
+| `type` | `price` | `unitPrice` | `name` | `quantity` | `vatRate` | `specialRegulation` | `seller` | `description` | `referenceReceiptId` | `voucherNumber` |
+| ------ | ------- | ----------- | ------ | ---------- | --------- | ------------------- | -------- | ------------- | -------------------- | --------------- |
+| `correction` | -3.98 | -1.99 | Coca Cola | 2 | 20 | | | | O-15FED367BEDE7682064-TEST |  |
+| `correction` | 1 | 1 | Vernostná zľava | 1 | 20 | | | | |  | 
+
+Platby:
+
+| `amount` | `name` |
+| -------- | ------ |
+| Hotovosť | -2.98 |
+
